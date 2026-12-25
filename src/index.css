@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "@fontsource-variable/overpass/wght.css";
+
+@theme {
+  --font-sans: "Overpass Variable", "Highway Gothic", "Arial Narrow", Arial, sans-serif;
+  --color-sign: #00573f;
+  --color-sign-deep: #00402e;
+  --color-sign-lift: #006b4e;
+  --color-paper: #f1f2ea;
+  --color-dim: #b9cfc5;
+  --color-hazard: #ffc20e;
+  --color-stop: #b5121b;
+  --color-service: #2f7fd6;
+  --color-asphalt: #101413;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #101413;
+  overflow: hidden;
+  color: #f1f2ea;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+:focus-visible {
+  outline: 3px solid var(--color-hazard);
+  outline-offset: 2px;
+}
+
+/* A guide sign: green sheeting, white inset rule, rounded corners. */
+.sign {
+  position: relative;
+  background-color: var(--color-sign);
+  background-image: radial-gradient(circle at 1.5px 1.5px, rgb(255 255 255 / 0.045) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+  border-radius: 12px;
+  color: var(--color-paper);
+}
+.sign::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--color-paper);
+  border-radius: 9px;
+  pointer-events: none;
+}
+.sign-black {
+  background-color: rgb(16 20 19 / 0.8);
+  border-radius: 10px;
+}
+
+.post {
+  background: linear-gradient(90deg, #4f5655, #aeb5b3 30%, #7d8583 55%, #3e4443);
+}
+
+.scroll-area {
+  overflow-y: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #7d8583 transparent;
+}
+
+.btn-go {
+  background: var(--color-hazard);
+  color: #16130a;
+  border-radius: 8px;
+  font-weight: 800;
+  transition: background-color 120ms, transform 120ms;
+}
+.btn-go:hover:not(:disabled) {
+  background: #ffd24a;
+}
+.btn-go:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-go:disabled {
+  background: rgb(0 0 0 / 0.28);
+  color: var(--color-dim);
+}
+.btn-line {
+  border: 2px solid var(--color-paper);
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background-color 120ms;
+}
+.btn-line:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.nav-sign {
+  transition: transform 160ms ease-out, background-color 160ms;
+  transform-origin: 24px 50%;
+}
+.nav-sign:hover,
+.nav-sign:focus-visible {
+  background-color: var(--color-sign-lift);
+  transform: translateX(6px);
+}
+
+input[type="range"] {
+  accent-color: var(--color-hazard);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+.pop {
+  animation: pop 220ms ease-out;
+}
+.drop {
+  animation: drop 180ms ease-out;
+}
+.hud-text {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.75), 0 0 1px rgb(0 0 0 / 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .drop {
+    animation: none;
+  }
+  .nav-sign,
+  .btn-go,
+  .btn-line {
+    transition: none;
+  }
+}
